@@ -20,6 +20,8 @@ jobs:
           java-version: 17
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install NDK
         run: sdkmanager --install "ndk;27.2.12479018"
@@ -76,5 +78,5 @@ jobs:
         run: |
           gh release create v1.0.0 dist/VeterVPN-1.0.0.apk \
             --title "Veter VPN 1.0.0" \
-            --notes "Зимний VPN-клиент на базе ByeDPI. Скачайте APK и установите (разрешите установку из неизвестных источников)." \
+            --notes "Зимний VPN-клиент на базе ByeDPI." \
           || gh release upload v1.0.0 dist/VeterVPN-1.0.0.apk --clobber
