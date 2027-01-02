@@ -116,10 +116,4 @@ print('assets changed:', changed)
 open('/tmp/assets_changed', 'w').write('1' if changed else '0')
 PY
 
-if [ "$(cat /tmp/assets_changed)" = "1" ]; then
-  git config user.name "github-actions[bot]"
-  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git add app/src/main/res/drawable-nodpi app/src/main/res/mipmap-*
-  git commit -m "Add generated winter design assets"
-  git push
-fi
+echo 'Winter background and shield launcher icon generated.'
