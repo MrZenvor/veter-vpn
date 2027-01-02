@@ -437,12 +437,12 @@ fun ProtectionCard(phase: VpnPhase) {
         Spacer(Modifier.width(14.dp))
         Column {
             Text(
-                if (on) "Обход блокировок активен" else "Соединение не защищено",
+                if (on) "Обход DPI активен" else "Обход выключен",
                 color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold
             )
             Text(
-                if (on) "ByeDPI скрывает запросы от DPI провайдера"
-                else "Включите VPN, чтобы открыть заблокированные сайты",
+                if (on) "Трафик проходит через локальный ByeDPI"
+                else "Нажмите кнопку выше, чтобы начать подключение",
                 color = TextMuted, fontSize = 13.sp
             )
         }
@@ -552,7 +552,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(22.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Запускать при включении телефона", color = Color.White, fontSize = 16.sp)
+                Text("Автозапуск при включении телефона", color = Color.White, fontSize = 16.sp)
                 Text("Если VPN уже был разрешён", color = TextMuted, fontSize = 12.sp)
             }
             Switch(checked = autoStart, onCheckedChange = { autoStart = it; Prefs.setAutoStart(ctx, it) })
