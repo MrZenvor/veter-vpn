@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -182,6 +183,15 @@ fun MainScreen(onSettings: () -> Unit) {
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Crop
         )
+        Box(
+            Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    0f to Color(0xB8071028),
+                    0.42f to Color(0x5C071028),
+                    1f to Color(0xD9071028)
+                )
+            )
+        )
         Column(
             Modifier.fillMaxSize()
                 .statusBarsPadding()
@@ -190,7 +200,7 @@ fun MainScreen(onSettings: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(top = 8.dp),
+                Modifier.fillMaxWidth().padding(top = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box {
@@ -232,7 +242,7 @@ fun MainScreen(onSettings: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     painterResource(R.drawable.ic_shield), null,
-                    tint = Color.Unspecified, modifier = Modifier.size(44.dp)
+                    tint = Color.Unspecified, modifier = Modifier.size(42.dp)
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
@@ -244,14 +254,14 @@ fun MainScreen(onSettings: () -> Unit) {
                             append("VPN")
                         }
                     },
-                    fontSize = 31.sp
+                    fontSize = 30.sp
                 )
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(18.dp))
             StatusPill(phase)
             Spacer(Modifier.weight(1f))
             PowerButton(phase, onClick = ::toggle)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(14.dp))
             Text(
                 when (phase) {
                     VpnPhase.OFF -> "Нажмите, чтобы\nвключить VPN"
@@ -260,15 +270,15 @@ fun MainScreen(onSettings: () -> Unit) {
                     VpnPhase.STOPPING -> "Отключение…"
                 },
                 color = TextMain,
-                fontSize = 20.sp,
+                fontSize = 19.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.weight(1f))
             InfoCard(ipInfo)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(12.dp))
             ProtectionCard(phase)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(14.dp))
         }
     }
     if (aboutOpen) AboutDialog { aboutOpen = false }
@@ -316,11 +326,11 @@ fun PowerButton(phase: VpnPhase, onClick: () -> Unit) {
     val ringBrush = Brush.sweepGradient(
         listOf(BlueLight, Blue, Color(0xFF93C5FD), Blue, BlueLight)
     )
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(230.dp)) {
-        Box(Modifier.size(218.dp).scale(pulse).border(2.dp, Blue.copy(alpha = 0.25f), CircleShape))
-        Box(Modifier.size(206.dp).scale(pulse).border(5.dp, Blue.copy(alpha = 0.35f), CircleShape))
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(216.dp)) {
+        Box(Modifier.size(210.dp).scale(pulse).border(2.dp, Blue.copy(alpha = 0.25f), CircleShape))
+        Box(Modifier.size(198.dp).scale(pulse).border(5.dp, Blue.copy(alpha = 0.35f), CircleShape))
         Box(
-            Modifier.size(190.dp).scale(pulse)
+            Modifier.size(182.dp).scale(pulse)
                 .clip(CircleShape)
                 .background(Brush.radialGradient(listOf(Color(0xFF232C42), Color(0xFF0A0F1E))))
                 .border(3.dp, ringBrush, CircleShape)
@@ -333,7 +343,7 @@ fun PowerButton(phase: VpnPhase, onClick: () -> Unit) {
             Icon(
                 painterResource(R.drawable.ic_power), "Включить/выключить VPN",
                 tint = if (phase == VpnPhase.ON) BlueLight else Color.White,
-                modifier = Modifier.size(76.dp)
+                modifier = Modifier.size(70.dp)
             )
         }
     }
@@ -384,9 +394,9 @@ fun InfoCard(info: IpInfo?) {
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Card)
-            .border(1.dp, Border, RoundedCornerShape(24.dp))
-            .padding(18.dp),
+            .background(Color(0xF20A1428))
+            .border(1.dp, Border.copy(alpha = 0.9f), RoundedCornerShape(22.dp))
+            .padding(horizontal = 16.dp, vertical = 17.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(painterResource(R.drawable.ic_globe), null, tint = BlueLight, modifier = Modifier.size(30.dp))
@@ -395,7 +405,7 @@ fun InfoCard(info: IpInfo?) {
             Text("Ваш регион", color = TextMuted, fontSize = 13.sp)
             Text(
                 info?.let { "${Net.flag(it.code)} ${it.country}".trim() } ?: "Неизвестно",
-                color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1
+                color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1
             )
         }
         Box(Modifier.width(1.dp).height(44.dp).background(Border))
@@ -403,8 +413,8 @@ fun InfoCard(info: IpInfo?) {
         Icon(painterResource(R.drawable.ic_signal), null, tint = BlueLight, modifier = Modifier.size(28.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("IP-адрес", color = TextMuted, fontSize = 13.sp)
-            Text(info?.ip ?: "Неизвестно", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            Text("IP-адрес", color = TextMuted, fontSize = 12.sp)
+            Text(info?.ip ?: "Неизвестно", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
     }
 }
@@ -417,7 +427,7 @@ fun ProtectionCard(phase: VpnPhase) {
             .clip(RoundedCornerShape(24.dp))
             .background(Color(0xF20A1428))
             .border(1.dp, if (on) Blue.copy(alpha = 0.6f) else Border, RoundedCornerShape(24.dp))
-            .padding(18.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -429,12 +439,12 @@ fun ProtectionCard(phase: VpnPhase) {
         Column {
             Text(
                 if (on) "Обход DPI активен" else "Обход выключен",
-                color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold
+                color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
             )
             Text(
                 if (on) "Трафик проходит через локальный ByeDPI"
                 else "Нажмите кнопку выше, чтобы начать подключение",
-                color = TextMuted, fontSize = 13.sp
+                color = TextMuted, fontSize = 12.sp
             )
         }
     }
