@@ -67,10 +67,6 @@ jobs:
           name: VeterVPN-apk
           path: dist/VeterVPN-1.0.0.apk
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: veter-signing-key
-          path: signing/
 
       - name: Publish release
         env:
@@ -78,5 +74,5 @@ jobs:
         run: |
           gh release create v1.0.0 dist/VeterVPN-1.0.0.apk \
             --title "Veter VPN 1.0.0" \
-            --notes "Зимний VPN-клиент на базе ByeDPI." \
+            --notes "Зимний клиент обхода DPI на базе ByeDPI. Не меняет IP и не шифрует трафик." \
           || gh release upload v1.0.0 dist/VeterVPN-1.0.0.apk --clobber
