@@ -182,12 +182,11 @@ fun MainScreen(onSettings: () -> Unit) {
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Crop
         )
-        SnowOverlay(Modifier.matchParentSize())
         Column(
             Modifier.fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp),
+                .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -245,7 +244,7 @@ fun MainScreen(onSettings: () -> Unit) {
                             append("VPN")
                         }
                     },
-                    fontSize = 34.sp
+                    fontSize = 31.sp
                 )
             }
             Spacer(Modifier.height(14.dp))
@@ -317,11 +316,11 @@ fun PowerButton(phase: VpnPhase, onClick: () -> Unit) {
     val ringBrush = Brush.sweepGradient(
         listOf(BlueLight, Blue, Color(0xFF93C5FD), Blue, BlueLight)
     )
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(250.dp)) {
-        Box(Modifier.size(236.dp).scale(pulse).border(2.dp, Blue.copy(alpha = 0.25f), CircleShape))
-        Box(Modifier.size(222.dp).scale(pulse).border(5.dp, Blue.copy(alpha = 0.35f), CircleShape))
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(230.dp)) {
+        Box(Modifier.size(218.dp).scale(pulse).border(2.dp, Blue.copy(alpha = 0.25f), CircleShape))
+        Box(Modifier.size(206.dp).scale(pulse).border(5.dp, Blue.copy(alpha = 0.35f), CircleShape))
         Box(
-            Modifier.size(204.dp).scale(pulse)
+            Modifier.size(190.dp).scale(pulse)
                 .clip(CircleShape)
                 .background(Brush.radialGradient(listOf(Color(0xFF232C42), Color(0xFF0A0F1E))))
                 .border(3.dp, ringBrush, CircleShape)
@@ -334,17 +333,9 @@ fun PowerButton(phase: VpnPhase, onClick: () -> Unit) {
             Icon(
                 painterResource(R.drawable.ic_power), "Включить/выключить VPN",
                 tint = if (phase == VpnPhase.ON) BlueLight else Color.White,
-                modifier = Modifier.size(84.dp)
+                modifier = Modifier.size(76.dp)
             )
         }
-        Icon(
-            painterResource(R.drawable.ic_hat), null,
-            tint = Color.Unspecified,
-            modifier = Modifier.size(150.dp)
-                .align(Alignment.TopEnd)
-                .offset(x = 26.dp, y = (-18).dp)
-                .rotate(14f)
-        )
     }
 }
 
@@ -424,7 +415,7 @@ fun ProtectionCard(phase: VpnPhase) {
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xCC0A142E))
+            .background(Color(0xF20A1428))
             .border(1.dp, if (on) Blue.copy(alpha = 0.6f) else Border, RoundedCornerShape(24.dp))
             .padding(18.dp),
         verticalAlignment = Alignment.CenterVertically
