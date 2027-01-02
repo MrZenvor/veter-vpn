@@ -58,7 +58,11 @@ class VeterVpnService : VpnService() {
                 val cfg = File(filesDir, "hev-socks5.yml")
                 cfg.writeText(HEV_CONFIG)
                 if (!hev.htproxy.TProxyService.TProxyStartService(cfg.absolutePath, fd.fd)) {
-                    error("Не удалось запустить туннель")
+                    error("Туннель не запустился. Проверьте системное разрешение VPN.")
+                }
+                delay(300)
+                check(hev.htproxy.TProxyService.TProxyIsRunning()) {
+                    "Туннель не подтвердил запуск"
                 }
                 VpnBus.phase.value = VpnPhase.ON
                 notifyText("Подключено · обход блокировок активен")
@@ -133,7 +137,7 @@ class VeterVpnService : VpnService() {
     private fun establishTun(): ParcelFileDescriptor? {
         val b = Builder()
             .setSession("Veter VPN")
-            .setMtu(8500)
+            .setMtu(1500)
             .addAddress("198.18.0.1", 30)
             .addRoute("0.0.0.0", 0)
             .addAddress("fc00::1", 128)
@@ -150,6 +154,7 @@ class VeterVpnService : VpnService() {
     }
 
     override fun onDestroy() {
+        runCatching { hev.htproxy.TProxyService.TProxyStopService() }
         runCatching { proxy?.killHard() }
         runCatching { tun?.close() }
         VpnBus.phase.value = VpnPhase.OFF
@@ -219,7 +224,7 @@ class VeterVpnService : VpnService() {
         private val HEV_CONFIG = """
             tunnel:
               name: tun0
-              mtu: 8500
+              mtu: 1500
               ipv4: 198.18.0.1
               ipv6: 'fc00::1'
             socks5:
